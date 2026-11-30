@@ -296,14 +296,14 @@ main {
   color: #a0503f;
 }
 
-.page-meta {
+.doc-page p.page-meta {
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
   margin-top: 10px;
   color: #a4ae9d;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.3px;
 }
 
@@ -405,7 +405,7 @@ main {
 :root[data-theme="dark"] .doc-page blockquote.callout-red strong {
   color: #e09a89;
 }
-:root[data-theme="dark"] .page-meta {
+:root[data-theme="dark"] .doc-page p.page-meta {
   color: #8e9a8c;
 }
 :root[data-theme="dark"] .doc-pager a {
@@ -547,10 +547,10 @@ main {
   .doc-page blockquote {
     font-size: 14px;
   }
-  .page-meta {
+  .doc-page p.page-meta {
     gap: 12px;
     margin-top: 8px;
-    font-size: 9px;
+    font-size: 10px;
   }
   .doc-pager {
     padding-top: 14px;
