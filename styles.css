@@ -166,19 +166,25 @@ svg {
   padding-top: 14px;
   border-top: 1px solid var(--line);
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  flex-direction: row;
+  gap: 6px;
 }
 .side-link {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 9px 6px;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 2px;
   border-radius: 8px;
   color: #7a9580;
-  font-size: 11px;
+  font-size: 10px;
+  white-space: nowrap;
   text-align: left;
+}
+.side-link .ext {
+  display: none;
 }
 .side-link svg {
   width: 15px;
@@ -216,6 +222,7 @@ main {
   padding: 48px 40px 72px;
 }
 .doc-page {
+  letter-spacing: 0.06em;
   animation: doc-in 0.32s ease;
 }
 .doc-page[hidden] {
@@ -233,6 +240,7 @@ main {
 }
 .page-head {
   padding: 0 0 18px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .page-head h1 {
@@ -240,7 +248,6 @@ main {
   font-size: 30px;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 1px;
   margin: 0;
   color: #1c4232;
 }
@@ -250,14 +257,12 @@ main {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.5px;
   color: #235540;
   margin: 34px 0 10px;
 }
 .doc-page p {
   font-size: 15.5px;
   line-height: 1.9;
-  letter-spacing: 0.03em;
   color: #3f5147;
 }
 .doc-page strong {
@@ -270,7 +275,6 @@ main {
   border-left: 3px solid #d3e0ce;
   font-size: 14.5px;
   line-height: 1.9;
-  letter-spacing: 0.02em;
   color: #718274;
 }
 .doc-page blockquote.callout-gold {
@@ -296,6 +300,117 @@ main {
   color: #a0503f;
 }
 
+.doc-comment {
+  --comment-bg: #f5f6f2;
+  --comment-border: #d8ddd2;
+  --comment-text: #6b7466;
+  --comment-author: #5f6b5c;
+  display: inline;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border: 1px dashed var(--comment-border);
+  border-radius: 999px;
+  background: var(--comment-bg);
+  color: var(--comment-text);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.7;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.doc-comment--gold,
+.reflection-card--gold {
+  --comment-bg: #faf6e9;
+  --comment-border: #ddd2b2;
+  --comment-text: #6e6754;
+  --comment-author: #8a6f1f;
+}
+.doc-comment--blue,
+.reflection-card--blue {
+  --comment-bg: #eef4f7;
+  --comment-border: #cbdae3;
+  --comment-text: #4f6472;
+  --comment-author: #3f6b85;
+}
+.doc-comment--violet,
+.reflection-card--violet {
+  --comment-bg: #f3f1f7;
+  --comment-border: #d8d0e2;
+  --comment-text: #60536f;
+  --comment-author: #6e5587;
+}
+.doc-comment--green,
+.reflection-card--green {
+  --comment-bg: #eff5ef;
+  --comment-border: #ccdccd;
+  --comment-text: #50685a;
+  --comment-author: #3f6d56;
+}
+.doc-comment-author {
+  margin-right: 2px;
+  font-weight: 700;
+  color: var(--comment-author);
+}
+.doc-comment-author::before {
+  content: "@";
+}
+.doc-comment-author::after {
+  content: "：";
+}
+
+/* ---------- Reflection cards ---------- */
+.card-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 16px 0 6px;
+}
+.reflection-card--neutral {
+  --comment-bg: #f5f6f2;
+  --comment-border: #d8ddd2;
+  --comment-text: #6b7466;
+  --comment-author: #5f6b5c;
+}
+.reflection-card {
+  padding: 16px 18px 10px;
+  border: 1px solid var(--comment-border);
+  border-radius: 12px;
+  background: var(--comment-bg);
+}
+.reflection-card-head {
+  margin-bottom: 6px;
+}
+.reflection-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--comment-author);
+}
+.doc-page .reflection-card-body p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #3f5147;
+}
+.doc-page .reflection-card-body strong {
+  color: var(--comment-author);
+}
+.doc-page .reflection-card-body > :last-child {
+  margin-bottom: 0;
+}
+:root[data-theme="dark"] .reflection-card--neutral {
+  --comment-bg: #262a25;
+  --comment-border: #414a3e;
+  --comment-text: #c2cbc0;
+  --comment-author: #9fb29b;
+}
+:root[data-theme="dark"] .doc-page .reflection-card-body p {
+  color: #c3cdbe;
+}
+:root[data-theme="dark"] .doc-page .reflection-card-body strong {
+  color: var(--comment-author);
+}
+
 .doc-page p.page-meta {
   display: flex;
   align-items: center;
@@ -303,8 +418,7 @@ main {
   flex-wrap: wrap;
   margin-top: 10px;
   color: #a4ae9d;
-  font-size: 11px;
-  letter-spacing: 0.3px;
+  font-size: 13px;
 }
 
 .doc-pager {
@@ -404,6 +518,40 @@ main {
 }
 :root[data-theme="dark"] .doc-page blockquote.callout-red strong {
   color: #e09a89;
+}
+:root[data-theme="dark"] .doc-comment {
+  --comment-bg: #262a25;
+  --comment-border: #414a3e;
+  --comment-text: #c2cbc0;
+  --comment-author: #9fb29b;
+}
+:root[data-theme="dark"] .doc-comment--gold,
+:root[data-theme="dark"] .reflection-card--gold {
+  --comment-bg: #2f2b21;
+  --comment-border: #5a523c;
+  --comment-text: #d8d0b9;
+  --comment-author: #d8bd6a;
+}
+:root[data-theme="dark"] .doc-comment--blue,
+:root[data-theme="dark"] .reflection-card--blue {
+  --comment-bg: #232a2f;
+  --comment-border: #3f4e57;
+  --comment-text: #c4d0d8;
+  --comment-author: #8fb8cc;
+}
+:root[data-theme="dark"] .doc-comment--violet,
+:root[data-theme="dark"] .reflection-card--violet {
+  --comment-bg: #282430;
+  --comment-border: #4a4058;
+  --comment-text: #d1c8dd;
+  --comment-author: #b6a2d2;
+}
+:root[data-theme="dark"] .doc-comment--green,
+:root[data-theme="dark"] .reflection-card--green {
+  --comment-bg: #222b25;
+  --comment-border: #3e5144;
+  --comment-text: #c3d2c7;
+  --comment-author: #93bea2;
 }
 :root[data-theme="dark"] .doc-page p.page-meta {
   color: #8e9a8c;
@@ -550,7 +698,7 @@ main {
   .doc-page p.page-meta {
     gap: 12px;
     margin-top: 8px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .doc-pager {
     padding-top: 14px;
@@ -611,7 +759,6 @@ main {
   font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.4px;
   color: #235540;
   margin: 26px 0 8px;
 }
@@ -629,7 +776,6 @@ main {
 .md li {
   font-size: 15.5px;
   line-height: 1.9;
-  letter-spacing: 0.03em;
   color: #3f5147;
 }
 .md li + li {
@@ -651,6 +797,7 @@ main {
 .md code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   font-size: 12.5px;
+  letter-spacing: normal;
   background: #eef3ec;
   color: #2b5541;
   padding: 1px 5px;
@@ -692,7 +839,6 @@ main {
 .md td {
   color: #3f5147;
   line-height: 1.75;
-  letter-spacing: 0.02em;
 }
 .md td code {
   font-size: 12px;
@@ -709,7 +855,6 @@ main {
   margin-top: 8px;
   font-size: 11px;
   color: #8a978c;
-  letter-spacing: 0.3px;
 }
 .md hr {
   border: 0;
