@@ -81,6 +81,7 @@ svg {
 .brand-button {
   align-self: flex-start;
   display: block;
+  flex-shrink: 0;
   padding: 0 12px;
 }
 .brand {
@@ -122,8 +123,24 @@ svg {
 .sidebar nav {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   gap: 8px;
   margin-top: 26px;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #d5e1d4 transparent;
+}
+.sidebar nav::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar nav::-webkit-scrollbar-thumb {
+  background: #d5e1d4;
+  border-radius: 4px;
+}
+.sidebar nav::-webkit-scrollbar-track {
+  background: transparent;
 }
 .nav-item {
   display: flex;
@@ -162,6 +179,7 @@ svg {
   color: #8aa08d;
 }
 .sidebar-bottom {
+  flex-shrink: 0;
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line);
@@ -476,6 +494,12 @@ main {
 :root[data-theme="dark"] .nav-item.active .nav-index {
   color: #a9b7a8;
 }
+:root[data-theme="dark"] .sidebar nav {
+  scrollbar-color: #4d6a52 transparent;
+}
+:root[data-theme="dark"] .sidebar nav::-webkit-scrollbar-thumb {
+  background: #4d6a52;
+}
 :root[data-theme="dark"] .side-link {
   color: #a9b7a8;
 }
@@ -630,7 +654,9 @@ main {
     height: 100%;
     gap: 0;
     margin-top: 0;
+    padding-right: 0;
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
   }
   .sidebar nav::-webkit-scrollbar {
