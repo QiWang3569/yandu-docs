@@ -302,8 +302,8 @@ main {
   gap: 18px;
   flex-wrap: wrap;
   margin-top: 10px;
-  color: #94a087;
-  font-size: 11px;
+  color: #a4ae9d;
+  font-size: 10px;
   letter-spacing: 0.3px;
 }
 
@@ -406,7 +406,7 @@ main {
   color: #e09a89;
 }
 :root[data-theme="dark"] .page-meta {
-  color: #a9b7a8;
+  color: #8e9a8c;
 }
 :root[data-theme="dark"] .doc-pager a {
   color: #bfc9ba;
@@ -550,7 +550,7 @@ main {
   .page-meta {
     gap: 12px;
     margin-top: 8px;
-    font-size: 10px;
+    font-size: 9px;
   }
   .doc-pager {
     padding-top: 14px;
