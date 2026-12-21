@@ -1,95 +1,114 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>燕渡 · 项目说明文档</title>
-    <script>
-      try {
-        var savedTheme = localStorage.getItem("yandu-docs-theme");
-        if (
-          savedTheme === "dark" ||
-          (!savedTheme && matchMedia("(prefers-color-scheme: dark)").matches)
-        ) {
-          document.documentElement.dataset.theme = "dark";
-        }
-      } catch (e) {}
-    </script>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand-button" href="#home" aria-label="燕渡说明文档首页">
-          <div class="brand">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path
-                d="M5 8c7 1 12 5 16 13L35 8l-5 16 5 9-13-6-9 8 3-13z"
-                fill="currentColor"
-              />
-              <path d="m22 23 7-8" fill="none" stroke="#f6f7ef" strokeWidth="1.5" />
-            </svg>
-            <span>
-              燕渡<small>Y A N D U</small>
-            </span>
-          </div>
-        </a>
-        <nav id="doc-nav" aria-label="文档目录"></nav>
-        <div class="sidebar-bottom">
-          <a class="side-link" href="https://yandu2shou.cn/" target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M2 12h20" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            「燕渡」主站
-            <svg class="ext" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M8 7h9v9" />
-            </svg>
-          </a>
-          <a
-            class="side-link"
-            href="https://github.com/QiWang3569/yandu-docs"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="github-mark">
-              <path
-                fill="currentColor"
-                stroke="none"
-                d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
-              />
-            </svg>
-            GitHub
-            <svg class="ext" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M8 7h9v9" />
-            </svg>
-          </a>
-        </div>
-      </aside>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>燕渡 YANDU · 期末汇报</title>
+<meta name="description" content="燕渡校园二手流转平台 2026 秋季学期期末汇报 · 第一组">
+<style>
+html, body { margin: 0; background: #f3f5ee; }
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+.deck iframe { display: block; width: 100%; height: 100svh; border: 0; }
+.timer {
+  position: fixed; right: clamp(14px, 1.8vw, 26px); bottom: clamp(14px, 2.2vh, 22px); z-index: 90;
+  min-width: 5.2em; padding: .42em .78em;
+  border: 1px solid rgba(20, 66, 51, .18); border-radius: 999px;
+  background: rgba(251, 252, 248, .92); color: #144233;
+  font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 17px; font-weight: 600; line-height: 1.2; letter-spacing: .04em; text-align: center;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: border-color .2s, background-color .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.timer:hover { border-color: rgba(20, 66, 51, .38); }
+.timer.is-running { border-color: rgba(28, 90, 69, .55); background: rgba(251, 252, 248, .97); }
+.timer:focus-visible { outline: 2px solid #1c5a45; outline-offset: 2px; }
+@media (max-width: 860px) {
+  .timer { right: 12px; bottom: 12px; font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+  <iframe src="ch0-p0.html" title="00 封面"></iframe>
+  <iframe src="ch1-p1.html" title="01 项目起源"></iframe>
+  <iframe src="ch2-p1.html" title="02 系统核心亮点 · 软件架构"></iframe>
+  <iframe src="ch2-p2.html" title="03 系统核心亮点 · AI 流水线"></iframe>
+  <iframe src="ch3-p1.html" title="04 系统关键设计"></iframe>
+  <iframe src="ch3-p2.html" title="05 系统质量评测"></iframe>
+  <iframe src="ch4-p1.html" title="06 项目组织管理"></iframe>
+  <iframe src="ch5-p1.html" title="07 项目感想"></iframe>
+  <iframe src="ch5-p2.html" title="08 敬请批评指正"></iframe>
+</main>
+<button class="timer" id="timer" type="button" title="点击开始 / 暂停，双击归零" aria-label="计时器：点击开始或暂停，双击归零"><span id="timerText">00:00</span></button>
+<script>
+(() => {
+  const frames = [...document.querySelectorAll('.deck iframe')];
+  const sendVH = (f) => f.contentWindow.postMessage({ type: 'page-vh', vh: window.innerHeight }, '*');
+  frames.forEach((f) => f.addEventListener('load', () => sendVH(f)));
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (!d || d.type !== 'page-height') return;
+    const f = frames.find((x) => x.contentWindow === e.source);
+    if (f) f.style.height = Math.max(1, Math.round(d.h)) + 'px';
+  });
+  window.addEventListener('resize', () => frames.forEach(sendVH));
 
-      <div class="main-shell">
-        <main>
-          <a class="mobile-home-brand" href="#home" aria-label="返回说明文档首页">
-            <div class="brand small">
-              <svg viewBox="0 0 40 40" aria-hidden="true">
-                <path
-                  d="M5 8c7 1 12 5 16 13L35 8l-5 16 5 9-13-6-9 8 3-13z"
-                  fill="currentColor"
-                />
-              </svg>
-              <span>
-                燕渡<small>Y A N D U</small>
-              </span>
-            </div>
-          </a>
-          <div id="doc-main"></div>
-        </main>
-      </div>
-    </div>
+  const deckQuery = window.matchMedia('(min-width: 861px)');
+  let restY = 0, idle = 0;
+  const maxY = () => Math.max(0, frames.reduce((s, f) => s + f.offsetHeight, 0) - window.innerHeight);
+  const clampY = (y) => Math.max(0, Math.min(y, maxY()));
+  const snap = () => {
+    idle = 0;
+    if (!deckQuery.matches) return;
+    const vh = window.innerHeight;
+    const y = window.scrollY;
+    if (Math.abs(y - restY) <= 1) { restY = y; return; }
+    const delta = y - restY;
+    const nearest = Math.round(y / vh) * vh;
+    const target = clampY(Math.abs(delta) >= vh * 1.5 ? nearest : restY + Math.sign(delta) * vh);
+    if (Math.abs(target - y) <= 1) { restY = target; return; }
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  };
+  window.addEventListener('scroll', () => {
+    if (!deckQuery.matches) { restY = window.scrollY; return; }
+    clearTimeout(idle);
+    idle = setTimeout(snap, 130);
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (!deckQuery.matches) { restY = window.scrollY; return; }
+    const vh = window.innerHeight;
+    restY = clampY(Math.round(window.scrollY / vh) * vh);
+  });
+  restY = deckQuery.matches ? clampY(Math.round(window.scrollY / window.innerHeight) * window.innerHeight) : window.scrollY;
 
-    <script src="app.js"></script>
-  </body>
+  const timer = document.getElementById('timer');
+  const text = document.getElementById('timerText');
+  let elapsed = 0, startedAt = 0, running = false, tick = 0;
+  const pad = (n) => String(n).padStart(2, '0');
+  const render = () => {
+    const total = Math.floor((elapsed + (running ? performance.now() - startedAt : 0)) / 1000);
+    text.textContent = pad(Math.floor(total / 60)) + ':' + pad(total % 60);
+  };
+  const setRunning = (on) => {
+    if (on === running) return;
+    if (on) {
+      startedAt = performance.now();
+      tick = setInterval(render, 200);
+    } else {
+      elapsed += performance.now() - startedAt;
+      clearInterval(tick);
+    }
+    running = on;
+    timer.classList.toggle('is-running', running);
+    timer.setAttribute('aria-pressed', String(running));
+  };
+  timer.addEventListener('click', () => setRunning(!running));
+  timer.addEventListener('dblclick', () => { setRunning(false); elapsed = 0; render(); });
+})();
+</script>
+</body>
 </html>

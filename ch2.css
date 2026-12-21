@@ -1,0 +1,335 @@
+/* ============================================================
+   第二章 系统核心亮点展示
+   p1 整体软件架构图（左 2/3）+ 「我们造了一只【会飞】的鸟」（右 1/3）
+   p2 卖家 / 买家两条 Archify 流水线（各占 3/8）+ 「我们为鸟装上了【自动驾驶系统】」（右 1/4）
+   ============================================================ */
+:root {
+  --paper: #f3f5ee;
+  --ink: #152620;
+  --green: #1c5a45;
+  --green-2: #144233;
+  --gold: #b58346;
+  --gold-ink: #7d5a27;
+  --font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "STSong", "SimSun", serif;
+  --font-body: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .8, .26, 1);
+  --u: 1vh;
+  --k: 1;
+  --card: #fbfcf8;
+  --mute: #566a60;
+  --line: #d3ddd1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(58% 50% at 50% 47%, #fafbf6 0%, rgba(250, 251, 246, 0) 72%),
+    radial-gradient(120% 90% at 50% 112%, #e5ecdf 0%, rgba(229, 236, 223, 0) 58%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+/* ---------- 纸纹 ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .2 0 0 0 0 .16 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 260px 260px;
+}
+
+/* ---------- 一屏页面 ---------- */
+.hl {
+  position: relative;
+  padding: clamp(22px, calc(var(--u) * 4), 46px) clamp(20px, 4vw, 72px) clamp(16px, calc(var(--u) * 2.4), 28px);
+  font-family: var(--font-display);
+}
+.js .hl {
+  height: calc(var(--u) * 100);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.hl-head {
+  flex: none;
+  margin-bottom: calc(var(--k) * clamp(10px, 1.5vh, 16px));
+}
+.hl-title {
+  margin: 0;
+  font-family: var(--font-display); font-weight: 900;
+  font-size: calc(var(--k) * clamp(30px, 2.4vw, 44px));
+  line-height: 1.2; letter-spacing: .04em;
+  color: var(--green-2);
+}
+.hl-cols {
+  flex: 1 1 auto; min-height: 0;
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 52px);
+}
+
+/* 左 2/3：架构图 / 流水线，直接印在纸面上 */
+.hl-fig { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 0; }
+
+/* p1：产品首页截图与 Archify 原始交互页重叠，按钮浮在图右下角切换 */
+.fig-swap {
+  position: relative; flex: none; width: 100%; aspect-ratio: 1407 / 916;
+  container-type: size;
+}
+.fig-layer {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .55s var(--ease), transform .7s var(--ease);
+}
+.fig-layer img {
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+  border-radius: clamp(10px, 1.1vw, 18px);
+  box-shadow: 0 24px 48px -26px rgba(21, 38, 32, .55), 0 3px 12px rgba(21, 38, 32, .1);
+}
+.fig-app { z-index: 1; }
+.fig-arch { z-index: 2; opacity: 0; transform: scale(.985); pointer-events: none; visibility: hidden; }
+.fig-arch iframe {
+  display: block; width: 100%; height: 100%;
+  border: 0; background: transparent;
+}
+.fig-swap.is-arch .fig-app { opacity: 0; transform: scale(.985); }
+.fig-swap.is-arch .fig-arch { opacity: 1; transform: none; pointer-events: auto; visibility: visible; }
+
+.fig-toggle {
+  position: absolute; z-index: 5;
+  right: clamp(12px, 1.6cqw, 20px);
+  bottom: calc(clamp(12px, 1.6cqw, 20px) + 6.8cqh);
+  display: inline-flex; align-items: center;
+  padding: .5em 1.2em;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: max(16px, calc(var(--k) * 16px)); line-height: 1.4; letter-spacing: .14em;
+  color: var(--green-2); background: rgba(243, 245, 238, .86);
+  border: 1px solid rgba(20, 66, 51, .3); border-radius: 999px;
+  box-shadow: 0 8px 20px -10px rgba(21, 38, 32, .45);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+.fig-toggle:hover { color: var(--gold-ink); border-color: var(--gold); background: rgba(243, 245, 238, .96); }
+.fig-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.fig-swap.is-arch .fig-toggle { bottom: clamp(12px, 1.6cqw, 20px); }
+
+/* 切到结构图：Archify 整页铺满视口，文字随视口高度放大；按钮移到视口底部居中，避开图例与导航条 */
+@media (min-width: 861px) {
+  .fig-swap.is-arch { container-type: normal; }
+  .fig-swap.is-arch .fig-arch { position: fixed; inset: 0; z-index: 60; background: #f4f5f7; }
+  .fig-swap.is-arch .fig-toggle {
+    position: fixed; left: 50%; right: auto; bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 70;
+  }
+}
+
+/* p2：卖家 / 买家两张可翻转卡牌各占 3/8（正面是去掉底版的结构图，背面是功能介绍），右 1/4 文案配图 */
+.hl--pipes .hl-cols { grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr); }
+.hl--pipes .hl-pipe { width: min(100%, calc((var(--u) * 100 - 74px - var(--k) * (clamp(30px, 2.4vw, 44px) * 1.2 + clamp(10px, 1.5vh, 16px))) * 376 / 590)); }
+.hl-pipe {
+  position: relative;
+  margin: 0; min-width: 0; min-height: 0;
+  width: min(100%, calc((var(--u) * 100 - 74px) * 376 / 590));
+  aspect-ratio: 376 / 590;
+  justify-self: center; align-self: center;
+  perspective: 1800px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.flip-inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .85s var(--ease);
+}
+.hl-pipe.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; margin: 0;
+  display: flex; flex-direction: column;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.flip-front { align-items: center; justify-content: center; }
+.flip-front iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+.hl-pipe.is-flipped .flip-front { pointer-events: none; }
+.hl-pipe:not(.is-flipped) .flip-back { pointer-events: none; }
+.flip-back {
+  transform: rotateY(180deg);
+  justify-content: center; align-items: flex-start;
+  padding: calc(var(--u) * 5) clamp(20px, 2.4vw, 38px) calc(var(--u) * 9);
+  border-radius: clamp(12px, 1.1vw, 18px);
+  background: linear-gradient(160deg, #17483a 0%, var(--green-2) 62%, #11382c 100%);
+  color: #edf1e6;
+  box-shadow: 0 24px 48px -26px rgba(21, 38, 32, .55), 0 3px 12px rgba(21, 38, 32, .1);
+  text-align: left;
+}
+.hl-pipe:focus-visible .flip-face { outline: 2px solid var(--gold); outline-offset: 5px; border-radius: clamp(12px, 1.1vw, 18px); }
+.fb-side {
+  margin: 0 0 calc(var(--k) * 12px);
+  font-family: var(--font-body); font-weight: 600;
+  font-size: max(16px, calc(var(--k) * 16px)); line-height: 1.4; letter-spacing: .32em;
+  color: #d8b078;
+}
+.fb-item + .fb-item {
+  margin-top: calc(var(--k) * 18px); padding-top: calc(var(--k) * 18px);
+  border-top: 1px solid rgba(243, 245, 238, .18);
+  width: 100%;
+}
+.fb-title {
+  margin: 0 0 calc(var(--k) * 7px);
+  font-family: var(--font-display); font-weight: 900;
+  font-size: calc(var(--k) * clamp(22px, 1.85vw, 32px)); line-height: 1.25; letter-spacing: .05em;
+  color: #f3f5ee;
+}
+.fb-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: max(16px, calc(var(--k) * clamp(16px, 1vw, 18px))); line-height: 1.78; letter-spacing: .02em;
+  color: rgba(237, 241, 230, .9);
+}
+.flip-hint {
+  position: absolute; left: clamp(8px, .8vw, 12px); bottom: clamp(6px, .9vh, 12px);
+  display: inline-flex; align-items: center;
+  padding: .42em 1.05em;
+  font-family: var(--font-body); font-weight: 600; font-style: normal;
+  font-size: max(16px, calc(var(--k) * 16px)); line-height: 1.4; letter-spacing: .12em;
+  color: var(--green-2); background: rgba(243, 245, 238, .88);
+  border: 1px solid rgba(20, 66, 51, .28); border-radius: 999px;
+  box-shadow: 0 8px 20px -10px rgba(21, 38, 32, .4);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: color .25s var(--ease), border-color .25s var(--ease);
+}
+.flip-front .flip-hint { z-index: 2; }
+.hl-pipe:hover .flip-hint { color: var(--gold-ink); border-color: var(--gold); }
+.flip-back .flip-hint { background: rgba(243, 245, 238, .14); color: #edf1e6; border-color: rgba(243, 245, 238, .32); box-shadow: none; }
+
+/* 右 1/3：文案 + 配图 */
+.hl-side {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-width: 0; min-height: 0;
+  padding-left: clamp(16px, 2vw, 40px);
+  border-left: 1px solid rgba(20, 66, 51, .14);
+  container-type: inline-size;
+}
+.hl-line {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-display); font-weight: 900;
+  font-size: max(22px, calc(var(--k) * clamp(22px, 1.95vw, 34px))); line-height: 1.36; letter-spacing: .03em;
+  color: var(--green-2); white-space: nowrap;
+}
+@supports (font-size: 1cqw) {
+  .hl-line { font-size: max(21px, min(calc(var(--k) * 34px), 10cqw)); }
+}
+.hl-line .hl-hi {
+  display: inline-block; margin: .08em 0 .14em; padding: 0 .07em;
+  font-style: normal; font-weight: 900; line-height: 1.18; letter-spacing: .04em;
+  font-size: 1.5em; color: var(--gold-ink);
+  background: linear-gradient(transparent 78%, rgba(181, 131, 70, .32) 0);
+}
+.hl-art {
+  flex: 0 1 auto; min-height: 0;
+  width: 100%;
+  margin: clamp(14px, 2.6vh, 34px) 0 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.hl-art img { display: block; width: 100%; height: auto; max-height: calc(var(--u) * 58); object-fit: contain; }
+
+/* 滚动进入时轻微浮现（仅 JS 可用时启用） */
+.js .hl .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.js .hl .reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 860px) {
+  .js .hl { height: auto; overflow: visible; display: block; }
+  .hl { padding: 26px 20px 28px; }
+  .hl-head { margin-bottom: 14px; }
+  .hl-title { font-size: 32px; }
+  .hl-cols,
+  .hl--pipes .hl-cols { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .hl-fig { display: flex; flex-direction: column; }
+  .fig-swap { flex: none; aspect-ratio: 1407 / 916; }
+  .hl-pipe { display: block; height: auto; width: 100%; aspect-ratio: 376 / 590; }
+  .flip-front iframe { width: 100%; height: 100%; }
+  .hl-side {
+    padding-left: 0; padding-top: 22px;
+    border-left: 0; border-top: 1px solid rgba(20, 66, 51, .14);
+    align-items: flex-start;
+  }
+  .hl-line { font-size: 30px; white-space: normal; }
+  .hl-line .hl-hi { font-size: 1.5em; }
+  .hl-art { flex: none; height: auto; margin-top: 16px; }
+  .hl-art img { width: 100%; height: auto; max-width: 100%; max-height: none; }
+}
+
+/* ---------- 减动效 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .hl .reveal { opacity: 1; transform: none; transition: none; }
+  .fig-layer { transition: none; }
+  .flip-inner { transition: none; }
+}
+
+/* ---------- 翻转卡背面：功能条目可点击进入页内模拟 ---------- */
+.fb-item {
+  cursor: pointer; border-radius: 10px;
+  transition: background .3s var(--ease);
+}
+.fb-item:hover, .fb-item:focus-visible { background: rgba(243, 245, 238, .07); }
+.fb-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+.fb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: calc(var(--k) * 7px); }
+.fb-head .fb-title { margin: 0; }
+.fb-run {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+  padding: 2px 9px 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(216, 176, 120, .5); background: rgba(216, 176, 120, .14); color: #f0d5a8;
+  font-family: var(--font-body); font-weight: 600; font-size: max(16px, calc(var(--k) * 16px)); letter-spacing: .04em; line-height: 1.6;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.fb-run::before { content: ""; width: 0; height: 0; border-left: 6px solid currentColor; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+.fb-item:hover .fb-run, .fb-item:focus-visible .fb-run { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+/* ---------- 页内模拟浮层 ---------- */
+.sim {
+  position: fixed; inset: 0; z-index: 30;
+  padding: clamp(12px, 2vh, 22px) clamp(14px, 2.4vw, 34px) clamp(12px, 1.8vh, 20px);
+  background:
+    radial-gradient(58% 50% at 50% 47%, #fafbf6 0%, rgba(250, 251, 246, 0) 72%),
+    radial-gradient(120% 90% at 50% 112%, #e5ecdf 0%, rgba(229, 236, 223, 0) 58%),
+    var(--paper);
+  overflow: hidden;
+  font-family: var(--font-body); color: var(--ink);
+}
+.sim[hidden] { display: none; }
+html.sim-open, html.sim-open body { overflow: hidden; }
+.sim-shell { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: clamp(8px, 1.2vh, 14px); }
+.sim-head { flex-shrink: 0; display: flex; align-items: center; gap: 14px; }
+.sim-heading { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 12px; }
+.sim-tag { flex-shrink: 0; font-family: var(--font-body); font-weight: 700; font-size: max(17px, calc(var(--k) * clamp(19px, 1.45vw, 24px))); letter-spacing: .18em; color: var(--gold-ink); white-space: nowrap; }
+.sim-btn {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border: 1px solid rgba(20, 66, 51, .18); border-radius: 999px;
+  background: rgba(251, 252, 248, .82); color: var(--green-2);
+  font-family: var(--font-body); font-weight: 600; font-size: max(16px, calc(var(--k) * 16px)); line-height: 1.4; cursor: pointer;
+  transition: border-color .25s var(--ease), background .25s var(--ease);
+}
+.sim-btn:hover { border-color: var(--green); background: var(--card); }
+.sim-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.sim-main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+.sim-stage { position: relative; min-width: 0; min-height: 0; }
+.sim-layer { position: absolute; left: 50%; top: 50%; z-index: 2; }
+.sim-layer.is-flow { position: relative; left: auto; top: auto; transform: none !important; width: 100% !important; height: auto !important; }
+
+@media (max-width: 860px) {
+  .sim { padding: 14px 14px 22px; overflow-y: auto; }
+  .sim-shell { height: auto; min-height: 100%; }
+  .sim-head { gap: 8px; flex-wrap: wrap; }
+  .sim-stage { position: static; overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb-item, .fb-run, .sim-btn { transition: none; }
+}

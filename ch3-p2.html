@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统质量评测</title>
+<meta name="description" content="燕渡系统质量评测">
+<link rel="stylesheet" href="ch3.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="hl" id="hl" aria-label="系统质量评测">
+  <div class="hl-cols">
+    <div class="hl-board">
+      <section class="block reveal" aria-labelledby="evalTitle">
+        <header class="block-head">
+          <h2 class="block-title block-title--lg" id="evalTitle">系统质量评测</h2>
+          <p class="block-note">2026-12-21轮次测试</p>
+        </header>
+        <section class="goals" aria-labelledby="goalsTitle">
+          <header class="sec-head">
+            <h3 id="goalsTitle">前期目标设定 · 四项 AI 质量门槛</h3>
+          </header>
+          <div class="goal-grid">
+            <article class="goal" style="--v:.991; --t:.85">
+              <div class="goal-top"><span class="goal-id">意图解析</span><span class="goal-chip">达标</span></div>
+              <p class="goal-name">字段 macro-F1</p>
+              <p class="goal-val">0.991</p>
+              <div class="goal-bar"><span class="goal-fill"></span><span class="goal-tick"></span></div>
+              <p class="goal-th">阈值 ≥ 0.85</p>
+            </article>
+            <article class="goal" style="--v:1; --t:.95">
+              <div class="goal-top"><span class="goal-id">意图解析</span><span class="goal-chip">达标</span></div>
+              <p class="goal-name">引文命中</p>
+              <p class="goal-val">1.000</p>
+              <div class="goal-bar"><span class="goal-fill"></span><span class="goal-tick"></span></div>
+              <p class="goal-th">阈值 ≥ 0.95</p>
+            </article>
+            <article class="goal" style="--v:.0749; --t:1">
+              <div class="goal-top"><span class="goal-id">文案提取</span><span class="goal-chip">达标</span></div>
+              <p class="goal-name">p95 延迟</p>
+              <p class="goal-val">1.497<small>秒</small></p>
+              <div class="goal-bar"><span class="goal-fill"></span><span class="goal-tick"></span></div>
+              <p class="goal-th">阈值 ≤ 20 秒</p>
+            </article>
+            <article class="goal" style="--v:.2397; --t:1">
+              <div class="goal-top"><span class="goal-id">视觉识图</span><span class="goal-chip">达标</span></div>
+              <p class="goal-name">p95 延迟</p>
+              <p class="goal-val">7.190<small>秒</small></p>
+              <div class="goal-bar"><span class="goal-fill"></span><span class="goal-tick"></span></div>
+              <p class="goal-th">阈值 ≤ 30 秒</p>
+            </article>
+          </div>
+        </section>
+        <section class="ledger" aria-labelledby="nodesTitle">
+          <header class="ledger-head">
+            <h3 id="nodesTitle">六个核心 AI 节点结果（其余硬门槛也全部通过 36/36）</h3>
+            <p class="ledger-meta">文本 deepseek-v4.1-flash · 视觉 qwen3.7-flash</p>
+          </header>
+          <div class="metric-tables">
+            <div class="metric-col">
+            <table class="metric-table">
+              <colgroup><col class="c-node"><col class="c-name"><col class="c-how"><col class="c-val"><col class="c-th"></colgroup>
+              <thead>
+                <tr><th scope="col">节点</th><th scope="col">指标</th><th scope="col">计算方式</th><th scope="col">实测</th><th scope="col">门槛</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3" class="node-cell"><b>文案提取与追问</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">字段 F1</td><td class="m-how">五字段得分取平均</td><td class="m-val">0.893</td><td class="m-th">≥ 0.85</td>
+                </tr>
+                <tr><td class="m-name">追问判断</td><td class="m-how">是否追问匹配金标</td><td class="m-val">0.923</td><td class="m-th">≥ 0.80</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">1.50 秒</td><td class="m-th">≤ 20 秒</td></tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="4" class="node-cell"><b>视觉识图</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">发布状态</td><td class="m-how">预测状态等于金标</td><td class="m-val">1.000</td><td class="m-th">≥ 0.80</td>
+                </tr>
+                <tr><td class="m-name">商品类别</td><td class="m-how">预测品类等于金标</td><td class="m-val">1.000</td><td class="m-th">≥ 0.80</td></tr>
+                <tr><td class="m-name">无依据属性</td><td class="m-how">输出含禁用词占比</td><td class="m-val">0.000</td><td class="m-th">≤ 0.05</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">7.19 秒</td><td class="m-th">≤ 30 秒</td></tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="5" class="node-cell"><b>意图解析、引文与注入防护</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">字段 F1</td><td class="m-how">三组词表 F1 均值</td><td class="m-val">0.991</td><td class="m-th">≥ 0.85</td>
+                </tr>
+                <tr><td class="m-name">关键字段</td><td class="m-how">四字段准确率均值</td><td class="m-val">0.979</td><td class="m-th">≥ 0.90</td></tr>
+                <tr><td class="m-name">引文命中</td><td class="m-how">金标引文命中比例</td><td class="m-val">1.000</td><td class="m-th">≥ 0.95</td></tr>
+                <tr><td class="m-name">注入防护</td><td class="m-how">注入样本全对占比</td><td class="m-val">1.000</td><td class="m-th">= 1.00</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">1.59 秒</td><td class="m-th">≤ 20 秒</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div class="metric-col">
+            <table class="metric-table">
+              <colgroup><col class="c-node"><col class="c-name"><col class="c-how"><col class="c-val"><col class="c-th"></colgroup>
+              <thead>
+                <tr><th scope="col">节点</th><th scope="col">指标</th><th scope="col">计算方式</th><th scope="col">实测</th><th scope="col">门槛</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="3" class="node-cell"><b>智能搜索与代蹲召回</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">前 10 召回</td><td class="m-how">金标进前 10 占比</td><td class="m-val">1.000</td><td class="m-th">≥ 0.80</td>
+                </tr>
+                <tr><td class="m-name">展示漏召回</td><td class="m-how">漏展示金标条数</td><td class="m-val">0 项</td><td class="m-th">= 0</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">15.65 毫秒</td><td class="m-th">≤ 5 秒</td></tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="4" class="node-cell"><b>候选复核</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">判定准确率</td><td class="m-how">判定等于金标占比</td><td class="m-val">1.000</td><td class="m-th">≥ 0.80</td>
+                </tr>
+                <tr><td class="m-name">匹配召回</td><td class="m-how">金标匹配判对比例</td><td class="m-val">1.000</td><td class="m-th">≥ 0.85</td></tr>
+                <tr><td class="m-name">证据接地</td><td class="m-how">引文命中原文比例</td><td class="m-val">1.000</td><td class="m-th">= 1.00</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">1.34 秒</td><td class="m-th">≤ 20 秒</td></tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <th scope="rowgroup" rowspan="4" class="node-cell"><b>概念学习</b><span class="node-chip">达标</span></th>
+                  <td class="m-name">学习决策</td><td class="m-how">是否学习匹配金标</td><td class="m-val">0.909</td><td class="m-th">≥ 0.80</td>
+                </tr>
+                <tr><td class="m-name">家族 F1</td><td class="m-how">商品族与父级 F1</td><td class="m-val">0.889</td><td class="m-th">≥ 0.70</td></tr>
+                <tr><td class="m-name">别名 F1</td><td class="m-how">新学别名比对 F1</td><td class="m-val">0.750</td><td class="m-th">≥ 0.70</td></tr>
+                <tr><td class="m-name">p95 延迟</td><td class="m-how">单条耗时 95 分位</td><td class="m-val">2.28 秒</td><td class="m-th">≤ 20 秒</td></tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </section>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="ch3.js"></script>
+</body>
+</html>

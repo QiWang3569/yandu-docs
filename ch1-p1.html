@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 项目起源</title>
+<meta name="description" content="利用智能体改善北大校园学习生活">
+<link rel="stylesheet" href="ch1-p1.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="stage" id="stage" data-state="ask">
+
+  <section class="ask" id="ask" aria-labelledby="askQuote">
+    <h1 class="ask-quote" id="askQuote"><span class="ask-line1"><span class="ask-horn" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <rect class="horn-handle" x="30" y="68" width="15" height="40" rx="7.5" transform="rotate(15 37 74)"/>
+          <path class="horn-cone" d="M30 44 L80 12 Q93 5 94 20 L94 100 Q93 115 80 108 L30 76 Z"/>
+          <rect class="horn-cap" x="12" y="44" width="24" height="32" rx="9"/>
+          <rect class="horn-band" x="33" y="43" width="7" height="34" rx="2"/>
+          <ellipse class="horn-rim" cx="92" cy="60" rx="13" ry="47"/>
+          <ellipse class="horn-mouth" cx="92" cy="60" rx="7.5" ry="37"/>
+          <g fill="none" stroke-linecap="round">
+            <path class="horn-wave w1" d="M114 42 Q123 60 114 78"/>
+            <path class="horn-wave w2" d="M126 32 Q139 60 126 88"/>
+            <path class="horn-wave w3" d="M138 22 Q153 60 138 98"/>
+          </g>
+        </svg>
+      </span>利用<em>智能体</em></span><br>改善北大校园学习生活</h1>
+  </section>
+
+  <div class="cloud" id="cloud" aria-hidden="true"></div>
+
+  <section class="choice" id="choice" aria-hidden="true">
+    <p class="choice-word" id="choiceWord">二手交易</p>
+  </section>
+
+  <section class="think" id="think" aria-hidden="true">
+    <div class="think-inner">
+      <span class="think-bubble" aria-hidden="true">
+        <svg viewBox="0 0 132 126" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M34 84 C20 84 12 72 18 60 C10 48 22 36 36 38 C42 24 62 19 74 28 C86 18 106 23 110 38 C124 42 130 58 120 68 C126 80 113 91 98 87 C89 97 70 98 61 90 C52 93 41 91 34 84 Z" stroke="currentColor" stroke-width="4.5"/>
+          <g fill="currentColor" stroke="none">
+            <circle cx="47" cy="59" r="5.5"/>
+            <circle cx="67" cy="59" r="5.5"/>
+            <circle cx="87" cy="59" r="5.5"/>
+          </g>
+          <circle cx="30" cy="101" r="7.5" stroke="currentColor" stroke-width="4"/>
+          <circle cx="17" cy="115" r="4" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <p class="think-word" id="thinkWord">好实现，有市场<em>？</em></p>
+    </div>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+
+<section class="bg" id="bg" aria-label="问题背景与目标">
+  <div class="bg-inner">
+    <div class="bg-cols">
+      <div class="bg-left">
+        <div class="chain reveal" id="chain" data-step="0">
+          <ol class="top-nodes" aria-label="已总结的结论">
+            <li hidden><button class="step-node" type="button" title="回到这一步">校园二手交易关键：信息聚合与交换</button></li>
+            <li hidden><button class="step-node" type="button" title="回到这一步">北大校内二手交易信息整合度低、周期性活跃、非实物丰富、沟通实时性差</button></li>
+            <li hidden><button class="step-node" type="button" title="回到这一步">北大现有平台不能满足二手交易需求 · 传统平台操作耗时耗力</button></li>
+          </ol>
+          <ol class="steps">
+            <li class="step" data-state="active">
+              <div class="step-body"><div class="step-inner">
+                <p class="slide-angle">校园二手交易特点</p>
+                <div class="premise">
+                  <p>校园二手受<b class="pm-hi">固定环境的范围限制</b></p>
+                  <div class="pm-row">
+                    <span>呈现</span>
+                    <div>
+                      <p><b>线上沟通，线下交易</b></p>
+                      <p><b>买卖双方天然信任度高</b>的特点</p>
+                    </div>
+                  </div>
+                  <p class="pm-turn">因而关键卡点</p>
+                  <div class="pm-depth">
+                    <p class="pm-not">不在增强交易过程的保障性</p>
+                    <p class="pm-not">不在提升物流的便捷性</p>
+                    <p class="pm-core">而在信息聚合与交换</p>
+                  </div>
+                </div>
+              </div></div>
+            </li>
+            <li class="step step--review" data-state="idle">
+              <div class="step-body"><div class="step-inner">
+                <p class="slide-angle">北大校内交易特点</p>
+                <ol class="facts">
+                  <li>交易信息散落在校内交流平台、微信等的各个角落，<b>整合度低</b>，求购和售卖信息易沉底；</li>
+                  <li>具有<b class="hot">周期活跃</b>的特点——开学初教辅买卖多、期末课程资料求购多，春季学期毕业季二手物品售出多；</li>
+                  <li><b class="hot">非实物丰富</b>——课程笔记与资料、演出票转让、经验信息等，广义上招募被试/摄影师/模特/教练等也属于此类。</li>
+                  <li>交易<b>沟通实时性差</b>。</li>
+                </ol>
+              </div></div>
+            </li>
+            <li class="step" data-state="idle">
+              <div class="step-body"><div class="step-inner">
+                <p class="slide-angle">现存平台问题</p>
+                <ol class="facts">
+                  <li><b>现有平台不能满足校内二手交易的问题：</b>树洞信息分散，交流不便；闲鱼混杂社会其他交易信息，无法针对校内特有的需求进行有效检索。</li>
+                  <li><b>传统平台也需大量人工特定操作，</b>如自行刷新寻找心仪物品、按规定填写发布/搜索信息等，耗时耗力，降低了用户体验感，同时也影响了信息交换与匹配。</li>
+                </ol>
+              </div></div>
+            </li>
+            <li class="step step--goal" data-state="idle">
+              <div class="step-body"><div class="step-inner">
+                <svg class="merge" viewBox="0 0 660 72" aria-hidden="true">
+                  <path d="M110 0 C110 38 330 24 330 58"/>
+                  <path d="M330 0 V58"/>
+                  <path d="M550 0 C550 38 330 24 330 58"/>
+                  <path d="M320 49 L330 61 L340 49"/>
+                </svg>
+                <p class="claim claim--need">需要一个<strong>信息聚集度高</strong>，<strong>操作懒人友好</strong>，<strong>系统启动方便</strong>，<strong>交流实时便捷</strong>的校内二手交易平台。</p>
+                <ul class="goal-grid">
+                  <li><span class="gk">注册用户</span><span class="gv">≥ 1000 人</span></li>
+                  <li><span class="gk">月活</span><span class="gv">≥ 50 人</span></li>
+                  <li><span class="gk">意图解析字段</span><span class="gv">macro-F1 ≥ 0.85</span></li>
+                  <li><span class="gk">意图解析引文命中</span><span class="gv">≥ 0.95</span></li>
+                  <li><span class="gk">文案提取</span><span class="gv">p95 ≤ 20 秒</span></li>
+                  <li><span class="gk">视觉识图</span><span class="gv">p95 ≤ 30 秒</span></li>
+                </ul>
+              </div></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="bg-right">
+        <p class="hard-lead reveal">实际上，<br><mark class="lead-hi">成功实现一个能吸引大量用户的“替代品”并不容易。</mark></p>
+        <p class="reveal">过去许多失败经验已经证明，传统树洞平台用户黏性极高。对于一个非必需、非官方支持的新平台，<mark>宣传和推广才是最为困难的</mark>。平台推流甚至金钱激励都只能带来暂时的用户增长，并不能使二手平台这样需要持续更新信息的系统真正“活”起来。</p>
+
+        <div class="live reveal">
+          <p class="live-kicker">截至 2026-12-21</p>
+          <div class="live-top">
+            <div>
+              <p class="live-label">累计注册用户</p>
+              <p class="live-num">47<small>人</small></p>
+            </div>
+            <p class="live-target">目标<br><b>≥ 1000 人</b></p>
+          </div>
+          <div class="live-bar" role="img" aria-label="注册用户 47 人，目标 1000 人，约为目标的 4.7%"><span></span></div>
+          <p class="live-meta">约为目标的 4.7%</p>
+          <dl class="live-list">
+            <div><dt>商品</dt><dd>23 件</dd></div>
+            <div><dt>求购</dt><dd>15 条</dd></div>
+            <div><dt>成交</dt><dd>4 单</dd></div>
+            <div><dt>全站交易额</dt><dd>¥840</dd></div>
+            <div><dt>7 天独立访客 (UV)</dt><dd>22 人</dd></div>
+            <div><dt>纯浏览未注册人数</dt><dd>20 人</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="finale" id="finale" aria-hidden="true">
+    <p class="finale-word">完成比完美更重要！</p>
+  </div>
+</section>
+
+<script src="ch1-p1.js"></script>
+</body>
+</html>

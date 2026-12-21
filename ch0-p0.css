@@ -1,0 +1,110 @@
+/* ============================================================
+   第 00 页 · 封面
+   课程总结与终期汇报 / 智能化校园二手交易系统“燕渡” / 成员与院系
+   ============================================================ */
+:root {
+  --paper: #f3f5ee;
+  --ink: #152620;
+  --green: #1c5a45;
+  --green-2: #144233;
+  --gold: #b58346;
+  --gold-ink: #7d5a27;
+  --mute: #6c8076;
+  --font-display: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STZhongsong", "STSong", "SimSun", serif;
+  --font-body: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(58% 50% at 42% 42%, #fafbf6 0%, rgba(250, 251, 246, 0) 72%),
+    radial-gradient(120% 90% at 50% 112%, #e5ecdf 0%, rgba(229, 236, 223, 0) 58%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---------- 纸纹 ---------- */
+.grain {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none;
+  opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .2 0 0 0 0 .16 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 260px 260px;
+}
+
+/* ---------- 舞台 ---------- */
+.cover {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(24px, 8.5vw, 148px);
+}
+
+/* ---------- 文字 ---------- */
+.sheet {
+  position: relative; z-index: 2;
+  text-align: left;
+  transform: translateY(-3vh);
+}
+.title { margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.title-lead {
+  font-family: var(--font-display); font-weight: 900;
+  font-size: clamp(28px, 6.4vw, 92px); line-height: 1.16;
+  letter-spacing: .04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.title-sub {
+  margin-top: clamp(8px, 1.6vh, 20px);
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(21px, 4.3vw, 62px); line-height: 1.2;
+  letter-spacing: .04em;
+  color: var(--green);
+}
+.title-sub .nw { white-space: nowrap; }
+
+.members {
+  display: flex; flex-wrap: wrap;
+  gap: clamp(14px, 2.2vh, 22px) clamp(26px, 4.2vw, 76px);
+  margin-top: clamp(18px, 3.2vh, 34px);
+  margin-left: calc(clamp(19px, 1.6vw, 23px) * .3);
+}
+.members li { display: flex; flex-direction: column; gap: 3px; }
+.members .name {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35;
+  letter-spacing: .14em;
+  color: var(--ink);
+}
+.members .dept {
+  font-family: var(--font-body); font-weight: 500;
+  font-size: clamp(18px, 1.1vw, 19px); line-height: 1.4;
+  letter-spacing: .12em;
+  color: var(--mute);
+}
+
+.site { margin: clamp(14px, 2.4vh, 24px) 0 0; margin-left: calc(clamp(19px, 1.6vw, 23px) * .3); }
+.site a {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: clamp(18px, 1.25vw, 21px); line-height: 1.4; letter-spacing: .06em;
+  color: var(--gold-ink); text-decoration: none;
+  border-bottom: 1px solid rgba(181, 131, 70, .45); padding-bottom: 2px;
+  transition: color .25s, border-color .25s;
+}
+.site a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 760px) {
+  .sheet { transform: translateY(-4vh); }
+  .members { display: grid; grid-template-columns: repeat(2, max-content); gap: clamp(14px, 2.4vh, 20px) clamp(28px, 9vw, 56px); }
+}

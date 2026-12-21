@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统核心亮点 · AI 流水线</title>
+<meta name="description" content="燕渡 AI 流水线：我们为鸟装上了自动驾驶系统">
+<link rel="stylesheet" href="ch2.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="hl hl--pipes" id="hl" aria-label="系统核心亮点：AI 流水线">
+  <header class="hl-head reveal">
+    <h1 class="hl-title">系统核心亮点展示</h1>
+  </header>
+
+  <div class="hl-cols">
+    <div class="hl-pipe flip-card reveal" role="button" tabindex="0" aria-pressed="false" aria-label="卖家侧结构图，点击翻转查看功能介绍">
+      <div class="flip-inner">
+        <figure class="flip-face flip-front">
+          <iframe src="assets/pipe-seller.html" title="卖家侧辅助上架流程图（可交互）：商品文案与商品图片两个入口，经 AI 文案解析与视觉识图生成草稿，卖家确认保存后由发布闸道校验写入在售商品表，概念族学习异步写入概念目录；点击节点高亮关联流程"></iframe>
+          <span class="flip-hint" aria-hidden="true">查看介绍</span>
+        </figure>
+        <div class="flip-face flip-back">
+          <p class="fb-side">卖家侧</p>
+          <section class="fb-item" role="button" tabindex="0" data-sim="publish" aria-label="智能发布：点开查看页内模拟">
+            <div class="fb-head">
+              <h3 class="fb-title">智能发布</h3>
+              <span class="fb-run" aria-hidden="true">点看模拟</span>
+            </div>
+            <p class="fb-text">写一段文字或传 1–3 张照片，AI 出草稿后人确认即可发布</p>
+          </section>
+          <section class="fb-item" role="button" tabindex="0" data-sim="batch" aria-label="批量发布：点开查看页内模拟">
+            <div class="fb-head">
+              <h3 class="fb-title">批量发布</h3>
+              <span class="fb-run" aria-hidden="true">点看模拟</span>
+            </div>
+            <p class="fb-text">整段文字粘贴按行拆成多件草稿，或上传一张合照拆出最多 10 件候选，图文均批量成稿，补齐信息后经校验可批量发布。</p>
+          </section>
+          <span class="flip-hint" aria-hidden="true">查看结构图</span>
+        </div>
+      </div>
+    </div>
+    <div class="hl-pipe flip-card reveal" role="button" tabindex="0" aria-pressed="false" aria-label="买家侧结构图，点击翻转查看功能介绍">
+      <div class="flip-inner">
+        <figure class="flip-face flip-front">
+          <iframe src="assets/pipe-buyer.html" title="买家侧搜索与主动代蹲流程图（可交互）：买家需求经 AI 意图解析，同步即时检索返回商品列表，异步保存意向并经代蹲调度、AI 候选精筛，命中后推送买家通知；点击节点高亮关联流程"></iframe>
+          <span class="flip-hint" aria-hidden="true">查看介绍</span>
+        </figure>
+        <div class="flip-face flip-back">
+          <p class="fb-side">买家侧</p>
+          <section class="fb-item" role="button" tabindex="0" data-sim="search" aria-label="智能搜索：点开查看页内模拟">
+            <div class="fb-head">
+              <h3 class="fb-title">智能搜索</h3>
+              <span class="fb-run" aria-hidden="true">点看模拟</span>
+            </div>
+            <p class="fb-text">AI 解析自然语言得关键字段，过滤后返回商品列表。</p>
+          </section>
+          <section class="fb-item" role="button" tabindex="0" data-sim="intent" aria-label="一键代蹲：点开查看页内模拟">
+            <div class="fb-head">
+              <h3 class="fb-title">一键代蹲</h3>
+              <span class="fb-run" aria-hidden="true">点看模拟</span>
+            </div>
+            <p class="fb-text">自然语言输入需求，AI解析后即可实现系统自动蹲守，命中后第一时间通知。</p>
+          </section>
+          <span class="flip-hint" aria-hidden="true">查看结构图</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hl-side">
+      <h2 class="hl-line reveal">我们为鸟装上了<br><em class="hl-hi">自动驾驶系统</em></h2>
+      <figure class="hl-art reveal">
+        <img src="assets/bird-lounge.png" width="871" height="717" alt="戴着科技感墨镜、躺在躺椅上喝果汁的小鸟，旁边有一只飞来的浅黄色小鸟">
+      </figure>
+    </aside>
+  </div>
+</main>
+
+<div class="sim" id="sim" hidden>
+  <div class="sim-shell" role="dialog" aria-modal="true" aria-labelledby="simTag">
+    <header class="sim-head">
+      <button class="sim-btn" id="simBack" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>返回
+      </button>
+      <div class="sim-heading">
+        <span class="sim-tag" id="simTag"></span>
+      </div>
+      <button class="sim-btn" id="simReplay" type="button">重播</button>
+    </header>
+    <div class="sim-main">
+      <div class="sim-stage" id="simStage"></div>
+    </div>
+  </div>
+</div>
+
+<template id="sim-tpl-publish">
+  <div class="flow-modal">
+    <div class="modal-backdrop sim-backdrop">
+      <section class="modal sim-modal" role="document" aria-label="发布闲置">
+        <div class="modal-head">
+          <h2>让闲置，开启下一段故事</h2>
+          <button class="icon-button" type="button" aria-label="关闭发布窗口"><i data-ic="x" data-sz="18"></i></button>
+        </div>
+        <div class="publish-workspace">
+          <div class="publish-tabs" role="tablist" aria-label="发布方式">
+            <button type="button" role="tab" aria-selected="true" class="active">单件发布</button>
+            <button type="button" role="tab" aria-selected="false">批量导入</button>
+            <button type="button" role="tab" aria-selected="false">待发布 0</button>
+          </div>
+          <form class="stack-form publish-form">
+            <div class="form-callout">
+              <i data-ic="sparkles" data-sz="20"></i>
+              <p>懒人模式：把要卖的东西用一句话说出来，点“智能识别并填充”，信息会自动填好，确认信息后即可发布，照片选填。</p>
+            </div>
+            <label>
+              一句话描述要卖的好物
+              <textarea data-f="raw" rows="2" placeholder="例如：出一台九成新的罗技静音鼠标，50 元，燕园面交"></textarea>
+            </label>
+            <button type="button" class="button secondary" data-f="parse">
+              <i data-ic="sparkles" data-sz="16"></i><span data-f="parseLabel">智能识别并填充</span>
+            </button>
+            <label>
+              给好物起个名字
+              <input data-f="title" type="text" placeholder="例如：罗技 MX Master 3S 静音鼠标">
+            </label>
+            <label>
+              描述一下它
+              <textarea data-f="desc" rows="2" placeholder="使用情况、配件、瑕疵、方便的交接时间…真实描述会让交易更顺利。"></textarea>
+            </label>
+            <div class="form-grid">
+              <label>
+                物品分类
+                <select data-f="category">
+                  <option value="" disabled selected>请选择商品分类</option>
+                  <option>课程资料与书籍</option>
+                  <option>数码与影音</option>
+                  <option>校园出行与运动</option>
+                  <option>宿舍生活与家电</option>
+                  <option>美妆服饰与周边</option>
+                  <option>人员招募</option>
+                </select>
+              </label>
+              <label>
+                转让价格（元）
+                <input data-f="price" type="text" inputmode="decimal" placeholder="0.00">
+              </label>
+              <label>
+                所在校区
+                <select data-f="campus">
+                  <option selected>燕园校本部</option>
+                  <option>万柳学区</option>
+                  <option>医学部</option>
+                  <option>昌平新校区</option>
+                  <option>不限校区</option>
+                </select>
+              </label>
+              <label>
+                商品成色
+                <select data-f="condition">
+                  <option>全新</option>
+                  <option selected>95新</option>
+                  <option>9成新</option>
+                  <option>8成新</option>
+                  <option>基本可用</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              标签 <small>选填，最多 8 个</small>
+              <input data-f="tags" type="text" placeholder="例如：鼠标，静音，无线">
+            </label>
+            <p class="hint">商品持续展示，成交后记得标记“已售出”。照片可以稍后补充。</p>
+            <div class="publish-actions">
+              <button class="button primary" type="button" data-f="submit"><span data-f="submitLabel">发布好物</span><i data-ic="arrow-right" data-sz="17"></i></button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="toast sim-toast" data-f="toast" hidden><i data-ic="check" data-sz="16"></i><span>好物发布成功，已为有需要的同学进行匹配</span></div>
+</template>
+
+<template id="sim-tpl-batch">
+  <div class="flow-modal">
+    <div class="modal-backdrop sim-backdrop">
+      <section class="modal sim-modal sim-batch-modal" role="document" aria-label="批量发布">
+        <div class="modal-head">
+          <h2>让闲置，开启下一段故事</h2>
+          <button class="icon-button" type="button" aria-label="关闭发布窗口"><i data-ic="x" data-sz="18"></i></button>
+        </div>
+        <div class="publish-workspace">
+          <div class="publish-tabs" role="tablist" aria-label="发布方式">
+            <button type="button" role="tab" aria-selected="false">单件发布</button>
+            <button type="button" role="tab" aria-selected="true" class="active" data-f="tabBatch">批量导入</button>
+            <button type="button" role="tab" aria-selected="false" data-f="tabDrafts">待发布 0</button>
+          </div>
+          <div class="stack-form" data-f="importView">
+            <div class="form-callout">
+              <i data-ic="sparkles" data-sz="20"></i>
+              <p>一行写一件商品，可一次导入 1–10 件。系统会分别识别标题、价格等信息并保存为私人草稿，不会立即公开。</p>
+            </div>
+            <label>
+              每行一件待发布商品
+              <textarea data-f="lines" rows="5" placeholder="九成新罗技静音鼠标，50 元，万柳面交
+高数教材一本，20 元，燕园面交"></textarea>
+            </label>
+            <p class="hint" data-f="lineHint">已填写 0 件。导入后请逐件检查识别结果，可以添加照片，再选择发布。最多保存 50 件待发布商品。</p>
+            <button type="button" class="button primary full" data-f="importBtn" disabled><span data-f="importLabel">导入待发布商品</span></button>
+          </div>
+          <div class="draft-list" data-f="draftView" hidden>
+            <div class="batch-publish-bar" data-f="publishBar" hidden>
+              <span data-f="selectCount">已选 0/10 件 · 信息完整后可勾选</span>
+              <button type="button" class="button secondary" data-f="reviewBtn" disabled>核对并批量发布</button>
+            </div>
+            <section class="batch-publish-confirm" data-f="confirm" aria-label="批量发布核对" hidden>
+              <strong data-f="confirmTitle">确认公开所选 0 件商品</strong>
+              <p class="hint">请核对价格、成色和校区；没有单件照片的商品将以文字信息发布。</p>
+              <ul data-f="confirmList"></ul>
+              <div class="batch-review-actions">
+                <button type="button" class="button secondary" data-f="backBtn">返回调整</button>
+                <button type="button" class="button primary" data-f="publishBtn"><span data-f="publishLabel">确认发布 0 件</span></button>
+              </div>
+            </section>
+            <div class="draft-cards" data-f="draftCards"></div>
+            <div class="draft-empty" data-f="draftEmpty" hidden>
+              <p>还没有待发布商品</p>
+              <button type="button" class="button secondary">写一段话批量导入</button>
+            </div>
+          </div>
+          <p class="draft-notice" data-f="notice" role="status" hidden></p>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="sim-tpl-search">
+  <div class="sim-frame sim-frame--search">
+    <header class="topbar">
+      <form class="global-search" role="search" aria-label="搜索校园好物">
+        <i data-ic="search" data-sz="18"></i>
+        <input data-f="q" maxlength="120" aria-label="搜索校园好物" placeholder="搜搜你需要的校园好物…">
+        <button type="button" class="text-button" data-f="clear" aria-label="清空搜索" hidden><i data-ic="x" data-sz="16"></i></button>
+        <button type="submit" class="search-submit" data-f="submit" aria-label="搜索"><kbd>Enter</kbd></button>
+        <button type="button" class="smart-toggle" data-f="smart" aria-pressed="false" title="开启智能搜索"><i data-ic="sparkles" data-sz="16"></i><span>智能</span></button>
+      </form>
+      <div class="top-actions">
+        <span class="icon-button theme-toggle" aria-hidden="true"><i data-ic="moon" data-sz="20"></i></span>
+        <span class="campus-picker"><i data-ic="map-pin" data-sz="16"></i><select aria-label="选择校区"><option>全部校区</option><option>燕园校本部</option><option>万柳学区</option><option>医学部</option><option>昌平新校区</option></select></span>
+        <span class="notification-button icon-button"><i data-ic="bell" data-sz="21"></i><span>1</span></span>
+        <span class="avatar-button"><span class="avatar avatar-color-sage">林</span><span class="avatar-name">林同学</span></span>
+      </div>
+    </header>
+    <div class="sim-body">
+      <section class="market-section">
+        <div class="section-heading">
+          <div>
+            <h2><span data-f="headTitle">发现校园好物</span><span class="small-dot"></span></h2>
+            <p data-f="headSub">值得拥有的，不一定是全新的。</p>
+          </div>
+          <span class="listing-count" data-f="headCount">7 件好物 · 等待新主人</span>
+        </div>
+        <div class="category-tabs" data-f="defaultTools" role="group" aria-label="物品分类">
+          <button class="active" type="button"><i data-ic="layout-grid" data-sz="17"></i>全部好物</button>
+          <button type="button"><i data-ic="book-open" data-sz="17"></i>课程书籍</button>
+          <button type="button"><i data-ic="monitor" data-sz="17"></i>数码影音</button>
+          <button type="button"><i data-ic="bike" data-sz="17"></i>出行运动</button>
+          <button type="button"><i data-ic="lamp" data-sz="17"></i>宿舍生活</button>
+          <button type="button"><i data-ic="shirt" data-sz="17"></i>服饰周边</button>
+          <button type="button"><i data-ic="users" data-sz="17"></i>人员招募</button>
+        </div>
+        <div class="filter-row" data-f="defaultFilter">
+          <div class="filter-left">
+            <span class="filter-label">筛选</span>
+            <label><span class="sr-only">最高价格</span><select aria-label="最高价格"><option>不限价格</option><option>50 元以内</option><option>100 元以内</option><option>300 元以内</option><option>500 元以内</option></select></label>
+            <label><span class="sr-only">售卖状态</span><select aria-label="售卖状态"><option>只看在售</option><option>所有好物</option></select></label>
+          </div>
+          <label class="sort-picker"><i data-ic="arrow-down-up" data-sz="14"></i><select aria-label="商品排序"><option>为你挑选</option><option>最新发布</option><option>价格从低到高</option><option>价格从高到低</option></select></label>
+        </div>
+        <div class="item-grid" data-f="defaultGrid"></div>
+        <div class="smart-search-results" data-f="smartBox" hidden>
+          <div class="smart-understanding">
+            <div class="smart-understanding-head">
+              <i data-ic="sparkles" data-sz="17"></i>
+              <span>已理解你的意思</span>
+              <button type="button" class="query-tag">“<span data-f="tagText"></span>”<i data-ic="x" data-sz="13"></i></button>
+            </div>
+            <p class="muted" data-f="thinking">正在理解并搜索…</p>
+            <div class="pills smart-pills" data-f="pills" hidden>
+              <span>分类：数码与影音</span>
+              <span>预算：¥300以内</span>
+              <span>鼠标</span>
+              <span>无线</span>
+            </div>
+          </div>
+          <div class="smart-results-toolbar">
+            <span class="listing-count" data-f="resultCount">… 件好物</span>
+            <label class="sort-picker smart-sort"><i data-ic="arrow-down-up" data-sz="14"></i><select aria-label="智能搜索结果排序"><option>最相关</option><option>最新发布</option><option>价格从低到高</option><option>价格从高到低</option></select></label>
+          </div>
+          <div class="item-grid" data-f="resultGrid" hidden></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
+
+<template id="sim-tpl-intent">
+  <div class="sim-frame sim-frame--intent">
+    <header class="topbar">
+      <form class="global-search" role="search" aria-label="搜索校园好物">
+        <i data-ic="search" data-sz="18"></i>
+        <input data-f="q" maxlength="120" aria-label="搜索校园好物" placeholder="搜搜你需要的校园好物…">
+        <button type="submit" class="search-submit" aria-label="搜索"><kbd>Enter</kbd></button>
+        <button type="button" class="smart-toggle" aria-pressed="false" title="开启智能搜索"><i data-ic="sparkles" data-sz="16"></i><span>智能</span></button>
+      </form>
+      <div class="top-actions">
+        <span class="icon-button theme-toggle" aria-hidden="true"><i data-ic="moon" data-sz="20"></i></span>
+        <span class="campus-picker"><i data-ic="map-pin" data-sz="16"></i><select aria-label="选择校区"><option>全部校区</option><option>燕园校本部</option><option>万柳学区</option><option>医学部</option><option>昌平新校区</option></select></span>
+        <span class="notification-button icon-button"><i data-ic="bell" data-sz="21"></i><span data-f="bell" hidden>1</span></span>
+        <span class="avatar-button"><span class="avatar avatar-color-sage">林</span><span class="avatar-name">林同学</span></span>
+      </div>
+    </header>
+    <div class="sim-body">
+      <div data-f="homeView">
+        <section class="intent-banner">
+          <span class="intent-symbol"><i data-ic="sparkles" data-sz="25"></i></span>
+          <div class="intent-banner-text">
+            <h2>你许个愿，燕渡帮你找。</h2>
+            <p>不用反复刷，有合适的好物就通知你。</p>
+          </div>
+          <form data-f="intentForm">
+            <input data-f="intentInput" aria-label="一句话描述需求" placeholder="试试：300 元以内的静音鼠标">
+            <button class="button dark" type="button" data-f="intentGo">帮我代蹲<i data-ic="arrow-right" data-sz="16"></i></button>
+          </form>
+        </section>
+        <section class="market-section">
+          <div class="section-heading">
+            <div>
+              <h2>发现校园好物<span class="small-dot"></span></h2>
+              <p>值得拥有的，不一定是全新的。</p>
+            </div>
+            <span class="listing-count">7 件好物 · 等待新主人</span>
+          </div>
+          <div class="category-tabs" role="group" aria-label="物品分类">
+            <button class="active" type="button"><i data-ic="layout-grid" data-sz="17"></i>全部好物</button>
+            <button type="button"><i data-ic="book-open" data-sz="17"></i>课程书籍</button>
+            <button type="button"><i data-ic="monitor" data-sz="17"></i>数码影音</button>
+            <button type="button"><i data-ic="bike" data-sz="17"></i>出行运动</button>
+            <button type="button"><i data-ic="lamp" data-sz="17"></i>宿舍生活</button>
+            <button type="button"><i data-ic="shirt" data-sz="17"></i>服饰周边</button>
+            <button type="button"><i data-ic="users" data-sz="17"></i>人员招募</button>
+          </div>
+          <div class="item-grid" data-f="homeGrid"></div>
+        </section>
+      </div>
+      <div data-f="intentsView" hidden>
+        <div class="page-intro">
+          <div>
+            <span class="eyebrow">LET YANDU KEEP AN EYE OUT</span>
+            <h1>你忙你的，燕渡帮你找。</h1>
+            <p>每一个小小心愿，都值得被认真留意。</p>
+          </div>
+          <button class="button primary" type="button"><i data-ic="plus" data-sz="17"></i>新建代蹲</button>
+        </div>
+        <div class="info-strip">
+          <i data-ic="sparkles" data-sz="17"></i>
+          <span>买家助手已开启：理解需求并核对商品描述 · 持续留意，可随时暂停或结束</span>
+        </div>
+        <div class="intent-list">
+          <article class="intent-card">
+            <div class="intent-card-top">
+              <span class="task-status active"><span class="live-dot"></span>正在替你留意</span>
+              <span>私密代蹲</span>
+            </div>
+            <h3>300元以内的无线鼠标，不要游戏鼠标，最好静音</h3>
+            <div class="pills">
+              <span>数码与影音</span>
+              <span>¥300 以内</span>
+              <span>万柳学区</span>
+              <span>鼠标</span>
+              <span>无线</span>
+            </div>
+            <div class="agent-conditions">
+              <p>不接受：游戏鼠标</p>
+              <p>可选偏好：静音</p>
+            </div>
+            <p class="hint" data-f="matchHint" role="status">助手正在核对候选商品，完成后会更新通知。</p>
+            <div class="intent-card-bottom">
+              <button class="text-button" type="button" data-f="matchBtn"><i data-ic="bell" data-sz="16"></i><span data-f="countText">累计发现 0 件好物</span><i data-ic="arrow-right" data-sz="14"></i></button>
+              <div class="task-actions">
+                <button type="button">已买到</button>
+                <button type="button"><i data-ic="pause" data-sz="14"></i>暂停</button>
+                <button type="button">编辑条件</button>
+                <button type="button">发布到求购看板</button>
+                <button type="button">结束</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="sim-sheet" data-f="sheet" hidden>
+      <section class="modal sim-modal sim-intent-modal" role="document" aria-label="把需要的，交给燕渡留意">
+        <div class="modal-head">
+          <h2>把需要的，交给燕渡留意</h2>
+          <button class="icon-button" type="button" aria-label="关闭代蹲表单"><i data-ic="x" data-sz="18"></i></button>
+        </div>
+        <form class="stack-form">
+          <div class="form-callout">
+            <i data-ic="sparkles" data-sz="20"></i>
+            <p>告诉燕渡你需要什么。确认条件后，新上架的合适商品会自动来到你的通知里。</p>
+          </div>
+          <label>
+            我想找…
+            <textarea data-f="query" rows="3" placeholder="例如：蹲一个万柳附近、300 元以内的静音鼠标"></textarea>
+          </label>
+          <div class="parsed-box" data-f="parsed" hidden>
+            <h3><i data-ic="check" data-sz="17"></i>确认一下，我们理解对了吗？</h3>
+            <div class="form-grid">
+              <label>
+                物品分类
+                <select data-f="category">
+                  <option value="">不限分类</option>
+                  <option>课程资料与书籍</option>
+                  <option>数码与影音</option>
+                  <option>校园出行与运动</option>
+                  <option>宿舍生活与家电</option>
+                  <option>美妆服饰与周边</option>
+                  <option>人员招募</option>
+                </select>
+              </label>
+              <label>
+                最高预算（元）
+                <input data-f="price" aria-label="最高预算（元）" type="text" inputmode="decimal" placeholder="不限预算">
+              </label>
+              <label>
+                期望校区
+                <select data-f="campus">
+                  <option>燕园校本部</option>
+                  <option>万柳学区</option>
+                  <option>医学部</option>
+                  <option>昌平新校区</option>
+                  <option selected>不限校区</option>
+                </select>
+              </label>
+              <label>
+                最低成色
+                <select data-f="condition">
+                  <option value="" selected>不限成色</option>
+                  <option>全新</option>
+                  <option>95新</option>
+                  <option>9成新</option>
+                  <option>8成新</option>
+                  <option>基本可用</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              必须满足的物品与特征
+              <input data-f="keywords" type="text" placeholder="用逗号分隔，例如：鼠标，无线">
+            </label>
+            <label>
+              不接受的特征
+              <input data-f="excluded" type="text" placeholder="例如：游戏鼠标，缺少接收器">
+            </label>
+            <label>
+              最好具备的偏好（可选）
+              <input data-f="prefs" type="text" placeholder="例如：静音，黑色；不满足也可推荐">
+            </label>
+          </div>
+          <p class="hint">持续替你留意，直到你暂停或结束。</p>
+          <button class="button primary full" type="button" data-f="submit"><span data-f="submitLabel">理解我的需求</span><i data-ic="arrow-right" data-sz="17"></i></button>
+        </form>
+      </section>
+    </div>
+    <div class="sim-sheet sim-match-sheet" data-f="matchSheet" hidden>
+      <section class="modal sim-modal sim-intent-modal sim-match-modal" role="document" aria-label="这个愿望发现的好物">
+        <div class="modal-head">
+          <h2>这个愿望发现的好物</h2>
+          <button class="icon-button" type="button" data-f="matchClose" aria-label="关闭窗口"><i data-ic="x" data-sz="18"></i></button>
+        </div>
+        <p class="hint">当前愿望：300元以内的无线鼠标，不要游戏鼠标，最好静音</p>
+        <div class="notice-list" data-f="matchList"></div>
+      </section>
+    </div>
+    <div class="toast sim-toast" data-f="toast" hidden><i data-ic="circle-help" data-sz="17"></i><span>需求已保存，燕渡会核对商品并持续代蹲</span><button type="button" aria-label="关闭提示"><i data-ic="x" data-sz="15"></i></button></div>
+  </div>
+</template>
+
+<script src="ch2.js"></script>
+</body>
+</html>

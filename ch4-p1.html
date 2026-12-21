@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>项目组织管理</title>
+<meta name="description" content="项目组织管理：GitHub Projects 任务清单、工作量图表、双微信群沟通、分工方式演变与外部反馈">
+<link rel="stylesheet" href="ch4-p1.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="hl" id="hl" aria-label="项目组织管理">
+  <header class="org-head reveal">
+    <h1 class="org-title">项目组织管理</h1>
+  </header>
+
+  <div class="org-grid">
+    <section class="slider reveal" aria-label="项目图片">
+      <header class="slider-head">
+        <div class="slider-tabs" role="tablist" aria-label="切换图片">
+          <button class="slider-tab is-active" id="tab-0" type="button" role="tab" aria-selected="true" aria-controls="slide-0"><span class="tab-tag">任务</span><span class="tab-name">GitHub Projects</span></button>
+          <button class="slider-tab" id="tab-1" type="button" role="tab" aria-selected="false" aria-controls="slide-1" tabindex="-1"><span class="tab-tag">工作量</span><span class="tab-name">Commits</span></button>
+          <button class="slider-tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="slide-2" tabindex="-1"><span class="tab-tag">工作量</span><span class="tab-name">Code frequency</span></button>
+        </div>
+      </header>
+      <div class="slider-view" id="sliderView">
+        <div class="slider-track" id="sliderTrack">
+          <figure class="slide" id="slide-0" role="tabpanel" aria-labelledby="tab-0">
+            <button class="slide-img" type="button" aria-label="放大查看 GitHub Projects 截图">
+              <img src="assets/github-projects.png" width="1920" height="1080" alt="GitHub Projects 产品任务清单页面截图：Backlog 视图列出各项任务及负责人、状态、优先级、迭代与标签，Done 分组下 60 项已完成">
+            </button>
+            <figcaption>产品任务清单：负责人、状态、优先级、迭代</figcaption>
+          </figure>
+          <figure class="slide" id="slide-1" role="tabpanel" aria-labelledby="tab-1">
+            <button class="slide-img" type="button" aria-label="放大查看 Commits 图">
+              <img src="assets/workload-commits.png" width="1448" height="742" alt="Commits 图：每周提交次数，9 月底开始有提交，10 月每周 7–24 次，11–12 月持续有提交">
+            </button>
+            <figcaption>每周提交次数</figcaption>
+          </figure>
+          <figure class="slide" id="slide-2" role="tabpanel" aria-labelledby="tab-2">
+            <button class="slide-img" type="button" aria-label="放大查看 Code frequency 图">
+              <img src="assets/workload-code-frequency.png" width="1441" height="762" alt="Code frequency 图：每周代码增删，11 月中旬单周新增约 13.7 万行，随后两周各新增约 3 万行并有删除">
+            </button>
+            <figcaption>每周新增与删除行数</figcaption>
+          </figure>
+        </div>
+        <button class="slider-arrow slider-arrow--prev" type="button" aria-label="上一张">‹</button>
+        <button class="slider-arrow slider-arrow--next" type="button" aria-label="下一张">›</button>
+      </div>
+      <div class="slider-dots" aria-label="图片切换">
+        <button class="slider-dot is-active" type="button" aria-label="第 1 张" aria-current="true"></button>
+        <button class="slider-dot" type="button" aria-label="第 2 张"></button>
+        <button class="slider-dot" type="button" aria-label="第 3 张"></button>
+      </div>
+    </section>
+
+    <div class="org-col org-col--side">
+      <section class="side-sec side-sec--talk reveal" aria-labelledby="talkTitle">
+      <h2 class="side-tag" id="talkTitle">沟通</h2>
+      <p class="talk-line">双微信群<span>通知 + 交流</span></p>
+      <p class="talk-note">期中后分析性任务较多、传输文件较多，使用微信交流项目更频繁。</p>
+      </section>
+
+      <section class="side-sec side-sec--shift reveal" aria-labelledby="shiftTitle">
+      <h2 class="side-tag" id="shiftTitle">协作</h2>
+      <ol class="stages">
+        <li class="stage">
+          <span class="stage-when">前期</span>
+          <p class="stage-flow"><span>每周分派任务</span><i aria-hidden="true">→</i><span>多人完成 + 汇总报告</span></p>
+        </li>
+        <li class="stage stage--now">
+          <span class="stage-when">后期</span>
+          <p class="stage-flow"><span>一人负责一周，</span><span>其他人审核</span></p>
+        </li>
+      </ol>
+      </section>
+
+      <section class="side-sec side-sec--fb reveal" aria-labelledby="fbTitle">
+      <h2 class="side-tag" id="fbTitle">反馈</h2>
+      <figure class="mail">
+        <button class="mail-img" type="button" aria-label="放大查看外部反馈邮件">
+          <img src="assets/feedback-email.png" width="1640" height="319" alt="邮件截图：2024 级博士生 niba 反馈，要求上传的照片为 3 张以内，但选定 4 张照片并点击上传时没有任何报错信息、一张照片都没传上去，建议增加限制勾选或上传报错的提示">
+        </button>
+      </figure>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog class="zoom" id="zoom" aria-label="查看大图">
+  <button class="zoom-close" type="button" aria-label="关闭">×</button>
+  <img id="zoomImg" alt="">
+</dialog>
+
+<script src="ch4-p1.js"></script>
+</body>
+</html>

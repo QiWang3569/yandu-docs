@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统关键设计</title>
+<meta name="description" content="燕渡系统关键设计">
+<link rel="stylesheet" href="ch3.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<main class="hl" id="hl" aria-label="系统关键设计">
+  <div class="hl-cols">
+    <div class="hl-board">
+      <section class="block block--design reveal" aria-labelledby="designTitle">
+        <header class="block-head">
+          <h2 class="block-title block-title--lg" id="designTitle">系统关键设计</h2>
+        </header>
+        <div class="designs">
+          <div class="designs-head" aria-hidden="true">
+            <span>关键问题</span>
+            <span>设计答案</span>
+          </div>
+          <ol class="design-list">
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 与传统业务系统的职责边界</h3>
+                <p class="design-question">哪些事情由 AI 决策，哪些由确定性业务逻辑处理？</p>
+              </div>
+              <p class="design-a">模型只负责<strong>抽取、判断与生成文本</strong>；硬条件过滤、状态迁移、权限、去重与统计全部由程序执行，模型无权写库、发消息或交易。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 能力的组织方式</h3>
+                <p class="design-question">AI 功能是独立模块，还是共享统一的智能能力？</p>
+              </div>
+              <p class="design-a"><strong>见上图AI流水线设计</strong>。拆成文案提取、视觉识图、意图解析、候选精筛、概念学习，共用 JSON 输出、Schema 校验、超时重试与降级。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 与业务数据的交互机制</h3>
+                <p class="design-question">AI 如何获取、理解和使用实时业务数据？</p>
+              </div>
+              <p class="design-a">程序实时查库、按硬条件过滤出最多 10 件候选，<strong>模型只在这份快照上逐条判断</strong>；证据必须逐字取自商品原文，若缺证据则转待确认。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 决策与执行机制</h3>
+                <p class="design-question">AI 如何从理解用户需求转化为实际业务行动？</p>
+              </div>
+              <p class="design-a"><strong>见上图AI流水线设计</strong>。一句话需求/图片先解析成带逐字引文的结构化条件，经用户确认后进入具体场景，由后台完成硬过滤召回 → 模型判定 → 状态复核 → 站内通知，并附上待确认问题。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">人机协作与控制机制</h3>
+                <p class="design-question">哪些操作允许 AI 自主完成，哪些需要用户确认？</p>
+              </div>
+              <p class="design-a">草稿必须<strong>人工核对</strong>后才发布，识别不清就留空待问；需求条件<strong>人工确认</strong>后才开始代蹲；咨询草稿只能复制，绝不自动发送；无人值守的只有后台匹配核对、邮件通知与概念学习。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 任务的生命周期管理</h3>
+                <p class="design-question">如何管理持续性任务、状态、异常和终止？</p>
+              </div>
+              <p class="design-a">需求与任务全部落库：需求 ACTIVE / PAUSED / COMPLETED，暂停或结束即停匹配；匹配任务 PENDING / RUNNING / DONE / FAILED，失败指数退避、最多 3 次，重启自动恢复、可手动重试；概念学习同样走持久队列。</p>
+            </li>
+            <li class="design">
+              <div class="design-q">
+                <h3 class="design-name">AI 系统的可观测与质量保障</h3>
+                <p class="design-question">如何评估 AI 输出的准确性、稳定性和业务效果？</p>
+              </div>
+              <p class="design-a">离线用单元测试与固定评测集，按预注册硬门槛判定，未达标如实记录；线上按节点记录调用、延迟、token 与回退，遥测跟踪修改率、采纳率与提醒点击率，管理员可抽查漏召与精筛误判。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="ch3.js"></script>
+</body>
+</html>
