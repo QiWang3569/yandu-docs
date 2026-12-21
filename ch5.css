@@ -76,7 +76,7 @@ body {
   position: relative;
   flex: 1 1 auto; min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, .72fr) minmax(0, 1.08fr) minmax(0, .8fr) minmax(0, 1.4fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .91fr) minmax(0, .65fr) minmax(0, 1.19fr);
   align-content: center;
   gap: calc(var(--k) * clamp(10px, 1.5vw, 26px));
   perspective: clamp(1200px, 95vw, 2000px);
@@ -200,13 +200,15 @@ body {
 
 /* ---------- 较窄或较矮的桌面视口 ---------- */
 @media (min-width: 861px) and (max-width: 1180px), (min-width: 861px) and (max-height: 720px) {
+  .hl { padding-left: 16px; padding-right: 16px; }
   .rf-head { margin-bottom: calc(var(--k) * 8px); }
   .rf-title { font-size: clamp(26px, 2.2vw, 32px); }
   .rf-grid { gap: 10px; }
-  .rf-card { padding: 12px 12px; border-radius: 18px; }
+  .rf-card { padding: 10px 10px; border-radius: 18px; }
   .rf-card::before, .rf-card::after { filter: blur(32px); }
   .rf-name { font-size: 16px; margin-bottom: 6px; }
-  .rf-body { font-size: 16px; line-height: 1.5; }
+  .rf-body { font-size: 16px; line-height: 1.46; }
+  .rf-body + .rf-body { margin-top: .3em; }
 }
 @media (min-width: 861px) and (max-width: 1024px) and (max-height: 720px) {
   .rf-head { margin-bottom: 6px; }
